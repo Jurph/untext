@@ -397,6 +397,11 @@ def _load_yolo11x_model() -> object:
 
         from ultralytics import YOLO
 
+        # Importing ultralytics calls cv2.setNumThreads(0), which leaves OpenCV
+        # single-threaded for the whole process (EAST, SIFT, k-means, GrabCut).
+        # A negative count restores OpenCV's default thread pool.
+        cv2.setNumThreads(-1)
+
         model = YOLO(str(model_path))
         logger.debug(f"YOLO11x model loaded from: {model_path}")
         return model

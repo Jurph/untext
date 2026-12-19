@@ -314,7 +314,17 @@ def find_known_mask_in_image(
             cv2.MORPH_ELLIPSE,
             (dilation_pixels * 2 + 1, dilation_pixels * 2 + 1),
         )
-        binary_mask = cv2.dilate(binary_mask, kernel, iterations=1)
+        # Dilation can only reach dilation_pixels beyond the warped mark, so
+        # dilating that padded window equals dilating the full frame.
+        mx, my, mw, mh = cv2.boundingRect(binary_mask)
+        if mw > 0 and mh > 0:
+            x0 = max(0, mx - dilation_pixels)
+            y0 = max(0, my - dilation_pixels)
+            x1 = min(w_target, mx + mw + dilation_pixels)
+            y1 = min(h_target, my + mh + dilation_pixels)
+            binary_mask[y0:y1, x0:x1] = cv2.dilate(
+                binary_mask[y0:y1, x0:x1], kernel, iterations=1
+            )
         logger.info(f"Applied {dilation_pixels}px dilation to mask")
 
     coords = cv2.findNonZero(binary_mask)
