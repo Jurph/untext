@@ -39,7 +39,7 @@ jobs:
       - run:
           name: Run tests with coverage
           command: |
-            uv run pytest -m "not slow" \
+            uv run pytest -m "not slow and not very_slow and not gpu" \
               --cov=untextre \
               --cov-report=xml:coverage.xml \
               --cov-report=term \
@@ -49,13 +49,14 @@ jobs:
       - run:
           name: Upload coverage to Codecov
           command: |
-            uv run codecovcli do-upload \
-              --token=$CODECOV_TOKEN \
-              --sha=$CIRCLE_SHA1 \
-              --git-service=github \
-              --slug=Jurph/untext \
-              --plugin pycoverage \
-              --coverage-files-search-root-folder .
+            uv run codecovcli upload-process \
+              --token "$CODECOV_TOKEN" \
+              --sha "$CIRCLE_SHA1" \
+              --slug Jurph/untext \
+              --git-service github \
+              --file coverage.xml \
+              --disable-search \
+              --fail-on-error
 
       - store_test_results:
           path: test-results
