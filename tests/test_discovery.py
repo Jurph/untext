@@ -876,6 +876,7 @@ def _template_from_crop(label: str, crop: np.ndarray, member_indices=(0,), famil
 
 
 
+@pytest.mark.slow
 def test_discover_finds_watermark_in_homogeneous_batch(tmp_path):
     """Integration test: batch of images with a consistent watermark blob."""
     wm_patch = _make_sift_ready_candidate(160)
@@ -916,6 +917,7 @@ def test_discover_deduplicates_similar_aspect_ratio_candidates(tmp_path):
 
 
 
+@pytest.mark.slow
 def test_discover_finds_candidate_near_watermark_despite_adjacent_stable_mass(tmp_path):
     """Discovery should locate a candidate in the watermark zone even when a larger
     stable region is adjacent.
@@ -1103,6 +1105,7 @@ def test_cross_sub_sample_per_half_thresholds_differ_with_noise(tmp_path):
     assert threshold_low != threshold_high
 
 
+@pytest.mark.slow
 def test_discover_finds_watermark_with_noisy_competing_region_at_cross_sample_boundary(tmp_path):
     """Regression coverage for the changed cross-sub-sample code path.
 

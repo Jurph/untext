@@ -1,4 +1,5 @@
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/Jurph/untext/tree/main.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/Jurph/untext/tree/main)
+[![codecov](https://codecov.io/gh/Jurph/untext/graph/badge.svg)](https://codecov.io/gh/Jurph/untext)
 
 # untextre
 
