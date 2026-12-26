@@ -2,6 +2,7 @@ version: 2.1
 
 jobs:
   test:
+    resource_class: medium
     docker:
       - image: cimg/python:3.10
     environment:
